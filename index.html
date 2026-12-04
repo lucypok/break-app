@@ -236,7 +236,7 @@ body:not([data-step="1"]) .fbtn,body:not([data-step="1"]) .thm,body:not([data-st
 /* screen 1: bigger, slightly lower title; calmer disclaimer */
 #s1 h1{position:relative;top:clamp(.8rem,4vh,2rem)}
 #s1{padding-left:3vw;padding-right:3vw}
-#s1 h1 .big{font-size:clamp(3.4rem,min(17.5vw,18vh),8.5rem)}
+#s1 h1 .big{font-size:clamp(2.6rem,min(12.4vw,15vh),7rem);margin-bottom:.12em}
 #s1 h1 .out{font-size:clamp(2.4rem,min(13vw,13vh),7rem);white-space:nowrap}
 #s1 h1 .sm{font-size:clamp(2.4rem,min(12vw,12vh),5.4rem)}
 #s1 .pill{margin-top:clamp(2.6rem,9vh,4.5rem)}
@@ -275,7 +275,7 @@ body:not([data-step="1"]) .fbtn,body:not([data-step="1"]) .thm,body:not([data-st
 }
 
 /* round 5 */
-#s1 h1 .big{font-size:clamp(3.4rem,min(18.2vw,18vh),8.5rem)}
+#s1 h1 .big{font-size:clamp(2.6rem,min(12.8vw,15vh),7rem);margin-bottom:.12em}
 #s1 h1 .out{font-size:clamp(2.4rem,min(13.4vw,13vh),7rem)}
 #s1 h1 .sm{font-size:clamp(2.4rem,min(12.4vw,12vh),5.4rem)}
 @media (max-width:600px){#s1 h1{top:clamp(1.2rem,4.5vh,2.6rem)}#s1 .pill{margin-top:clamp(3rem,10vh,5rem)}}
@@ -488,7 +488,7 @@ document.documentElement.setAttribute('data-theme',v)})()</script>
   </g></defs></svg>
 
  <section class="screen" id="s1">
-  <h1><span class="big">Who are you</span><span class="mid out">breaking-app</span><span class="sm in">with today?</span></h1>
+  <h1><span class="big">What app are you</span><span class="mid out">breaking-app</span><span class="sm in">with today?</span></h1>
   <form class="pill" id="f" novalidate><input id="u" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="App or website name" placeholder="Paste or write that app/website"><button aria-label="Break up"><svg width="38" height="34" viewBox="0 0 38 34"><path d="M19 33C5 22 1 15 1 10 1 4.500 5 1 10 1c4 0 7.500 2.500 9 6 1.500-3.500 5-6 9-6 5 0 9 3.500 9 9 0 5-4 12-18 23z" fill="#000"/></svg></button><span class="tw" aria-hidden="true"></span><span class="eg" aria-hidden="true">ex. Instagram</span></form>
   <p class="err" id="err" role="alert"></p>
   <p class="disc"><span class="l1">We can’t cover every app’s terms<span class="tc"> &amp; conditions</span>, so please</span> <span style="white-space:nowrap">read them yourself.</span></p>
@@ -555,7 +555,7 @@ document.documentElement.setAttribute('data-theme',v)})()</script>
   <svg class="crack" viewBox="0 0 38 34" aria-hidden="true"><path d="M19 33C5 22 1 15 1 10 1 4.500 5 1 10 1c4 0 7.500 2.500 9 6 1.500-3.500 5-6 9-6 5 0 9 3.500 9 9 0 5-4 12-18 23z" fill="#1a1a1a"/><path d="M19 6L16 13L21 17L16 24L19 31" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
   <p class="hey" id="popH"><span class="hh">Hey,</span><br>Do you remember if</p>
   <p class="chipline"><span class="yy">you</span><span class="chip">Accepted all</span><span class="qm">?</span></p>
-  <p class="txt" style="margin-bottom:.7rem;text-wrap:balance">Well, <i>they</i> - the <b style="font-weight:600">apps</b> and <b style="font-weight:600">websites</b> <span class="lb">certainly do.</span></p><p class="txt">Like a <b style="font-weight:600">toxic ex</b>, they might:<br>follow where you go,<br>read all your messages,<br>keep your pictures,<br>keep messaging you,<br>make it hard to leave<br>and much more you might<br>not even know about…</p>
+  <p class="txt" style="margin-bottom:.7rem;text-wrap:balance">Well, <i>they</i> - the <b style="font-weight:600">apps</b> and <b style="font-weight:600">websites</b> <span class="lb">certainly do.</span></p><p class="txt">Like a <b style="font-weight:600">toxic ex</b>, they might:<br>follow where you go,<br>read your messages,<br>keep your pictures,<br>make it hard to leave<br>and much more…</p>
   <p class="txt">But there is a way to <button class="way" id="way">change it</button>.<br>Time to Break-App.</p>
  </div>
 </div>
@@ -812,8 +812,8 @@ function upd(){
 sc4.addEventListener('scroll',upd,{passive:true});$('#more').onclick=()=>sc4.scrollBy({top:pinOn.matches?Math.round(sc4.clientHeight*.8):Math.max(120,Math.round(topRoll.getBoundingClientRect().top-sc4.clientHeight*.3)),behavior:calm?'auto':'smooth'});addEventListener('resize',upd);
 document.querySelectorAll('.opt').forEach(o=>o.addEventListener('keydown',e=>{if(e.target===o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.click()}}));
 
-(()=>{const A=4,D=.09,doc=document;
-const curve=el=>{const t=el.textContent;if(!t.trim())return;el.setAttribute('aria-label',t);
+(()=>{const A0=4,D0=.09,doc=document;
+const curve=el=>{const t=el.textContent;if(!t.trim())return;el.setAttribute('aria-label',t);const big=el.matches('#s1 h1 .big'),A=big?7:A0,D=big?.16:D0;
  const n=t.length;let i=0;const f=doc.createDocumentFragment();
  t.split(' ').forEach((w,k)=>{if(k){f.append(' ');i++}const ws=doc.createElement('span');ws.className='wd';ws.setAttribute('aria-hidden','true');
   for(const c of w){const x=n>1?i/(n-1)*2-1:0,s=doc.createElement('span');s.className='ch';s.textContent=c;
