@@ -538,7 +538,7 @@ body.pop-on #pop .all .rv{animation:none;opacity:1;visibility:visible}
 
  <section class="screen" id="s1">
   <h1><span class="big">How toxic</span><span class="sm in">is your app?</span></h1>
-  <form class="pill" id="f" novalidate><input id="u" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="App or website name" placeholder="Write app/website"><button aria-label="Break up"><svg width="38" height="34" viewBox="0 0 38 34"><path d="M19 33C5 22 1 15 1 10 1 4.500 5 1 10 1c4 0 7.500 2.500 9 6 1.500-3.500 5-6 9-6 5 0 9 3.500 9 9 0 5-4 12-18 23z" fill="#000"/></svg></button><span class="tw" aria-hidden="true"></span></form>
+  <form class="pill" id="f" novalidate><input id="u" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="App or website name" placeholder="Write app or website"><button aria-label="Break up"><svg width="38" height="34" viewBox="0 0 38 34"><path d="M19 33C5 22 1 15 1 10 1 4.500 5 1 10 1c4 0 7.500 2.500 9 6 1.500-3.500 5-6 9-6 5 0 9 3.500 9 9 0 5-4 12-18 23z" fill="#000"/></svg></button><span class="tw" aria-hidden="true"></span></form>
   <p class="err" id="err" role="alert"></p>
   <p class="disc">Answer 5 quick questions and find out.</p>
  </section>
@@ -931,7 +931,7 @@ const paint=()=>{const d=cur()==='dark';b.innerHTML=d?SUN:MOON;b.setAttribute('a
 
 b.onclick=()=>{const n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{sessionStorage.setItem('bofTheme',n)}catch(e){}paint()};
 mq.addEventListener('change',paint);paint()})();
-(()=>{const i=document.getElementById('u'),m=matchMedia('(min-width:900px)'),b='Write app/website';const f=()=>{i.placeholder=b};f();m.addEventListener('change',f)})();
+(()=>{const i=document.getElementById('u'),m=matchMedia('(min-width:900px)'),b='Write app or website';const f=()=>{i.placeholder=b};f();m.addEventListener('change',f)})();
 </script><style>body #s2 h2{margin-top:-1.1rem}</style>
 <style>body #guide a.look{color:#d0457c!important;text-decoration:underline}</style>
 <style>body .opt{transition:background-color .15s,scale .15s}body .opt:not(.dim):hover,body .opt:not(.dim):focus-visible{background:#fde3ee!important}</style>
@@ -964,5 +964,8 @@ document.getElementById('way').addEventListener('click',close);
 <style>#pop .card .txt.end>span:last-child{display:block;margin-top:1.3em}body #pop .card .txt .acc{border-radius:4px!important}</style>
 <style>body #pop .card .txt:not(.end){margin-top:1.8rem!important}body #pop .card{padding-bottom:1.5rem!important}body #pop .card .txt.end{margin-bottom:0!important}</style>
 <style>body #pop .card .txt .way .fancy{font-family:"Playball",cursive!important;font-size:1.2em!important;font-weight:400!important;line-height:1!important}</style>
-<style>body #s1 .disc{margin-top:.9rem!important}</style>
+<style>body #s1 .disc{margin-top:.55rem!important;top:0!important}@media (max-width:600px){body #s1 .disc{display:none}}</style>
+<style>body #pop .card .txt .way,body #pop .card .txt .way .fancy{-webkit-text-stroke:0!important;text-shadow:none!important;font-weight:400!important;text-decoration-thickness:1px!important}</style>
+<style>body #pop .card .txt .way,body #pop .card .txt .way *{text-decoration:none!important;border-bottom:0!important}body #pop .card .txt .way{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat!important;animation:none!important;padding-bottom:.08em}:root:not([data-theme="dark"]) body #pop .card .txt .way .fancy{-webkit-text-stroke:.35px #fff!important}</style>
+<style>@media (min-width:900px){body #s1 .disc{margin-top:1.2rem!important}}</style>
 </body></html>
