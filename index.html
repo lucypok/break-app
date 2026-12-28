@@ -611,7 +611,7 @@ body.pop-on #pop .all .rv{animation:none;opacity:1;visibility:visible}
  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popH">
  <div class="card">
   <svg class="crack" viewBox="0 0 38 34" aria-hidden="true"><path d="M19 33C5 22 1 15 1 10 1 4.500 5 1 10 1c4 0 7.500 2.500 9 6 1.500-3.500 5-6 9-6 5 0 9 3.500 9 9 0 5-4 12-18 23z" fill="#1a1a1a"/><path d="M19 6L16 13L21 17L16 24L19 31" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-  <p class="hey" id="popH" style="margin-bottom:1.5rem;text-wrap:balance">Would you <span class="du">date someone</span> who:</p>
+  <p class="hey" id="popH" style="margin-bottom:1.5rem;text-wrap:balance">Would you <span style="color:#ec5fa0;-webkit-text-stroke:0 transparent;text-shadow:none">date someone</span> who:</p>
   <p class="txt"><span class="rv" style="--d:0.80s">Tracks where you are 24/7</span><span class="rv" style="--d:1.25s">Reads your messages</span><span class="rv" style="--d:1.70s">Keeps your photos</span><span class="rv" style="--d:2.15s">Shares your secrets with strangers</span><span class="rv" style="--d:2.60s">Refuses to let you leave</span></p>
   <p class="txt rv end" style="--d:3.70s"><span style="white-space:nowrap">So why do you <button type="button" class="acc">Accept</button> it</span><br>from your apps &amp; websites? <span style="white-space:nowrap">Time to <button class="way" id="way"><span class="fancy">Break-App</span></button>.</span></p>
  </div>
@@ -967,7 +967,23 @@ document.getElementById('way').addEventListener('click',close);
 <style>body #s1 .disc{margin-top:.55rem!important;top:0!important}@media (max-width:600px){body #s1 .disc{display:none}}</style>
 <style>body #pop .card .txt .way,body #pop .card .txt .brand .fancy{-webkit-text-stroke:0!important;text-shadow:none!important;font-weight:400!important;text-decoration-thickness:1px!important}</style>
 <style>body #pop .card .txt .way,body #pop .card .txt .way *{text-decoration:none!important;border-bottom:0!important}body #pop .card .txt .way{background-image:linear-gradient(currentColor,currentColor)!important;background-position:0 100%!important;background-repeat:no-repeat!important;padding-bottom:.08em}:root:not([data-theme="dark"]) body #pop .card .txt .brand .fancy{-webkit-text-stroke:.35px #fff!important}</style>
-<style>@media (min-width:900px){body #s1 .disc{margin-top:1.2rem!important}}</style>
+<style>@media (min-width:900px){body #s1 .disc{margin-top:.9rem!important;top:-2.1rem!important}}</style>
 <style>body #pop .card .txt .way .fancy,body #pop .card .txt .brand .fancy{font:inherit!important;font-family:"Lora",Georgia,serif!important;font-weight:400!important;-webkit-text-stroke:.25px currentColor!important}</style>
-<style>body #pop .card .txt .way{background-size:0 2.5px}body.pop-on #pop .card .txt .way{animation:wayin .6s ease 2.5s forwards!important}@keyframes wayin{from{background-size:0 2.5px}to{background-size:100% 2.5px}}body.pop-on #pop .card .all .way{animation:none!important;background-size:100% 2.5px}</style>
+<style>body #pop .card .txt .way{background-size:0 2.5px}body.pop-on #pop .card .txt .way{animation:wayin .6s ease 4s forwards!important}@keyframes wayin{from{background-size:0 2.5px}to{background-size:100% 2.5px}}body.pop-on #pop .card .all .way{animation:none!important;background-size:100% 2.5px}</style>
+<script>
+/* phones: shrink the question header so long names fit */
+(()=>{const q=document.getElementById('qwho');if(!q)return;
+const fit=()=>{['font-size','white-space','max-width','overflow-wrap'].forEach(p=>q.style.removeProperty(p));
+if(innerWidth>600||!q.offsetWidth)return;
+q.style.setProperty('white-space','nowrap','important');
+const r=document.createRange();r.selectNodeContents(q);
+const w=r.getBoundingClientRect().width,max=innerWidth-28;if(w<=max)return;
+const size=parseFloat(getComputedStyle(q).fontSize)*max/w*.97;
+q.style.setProperty('font-size',Math.max(11,size)+'px','important');
+if(size<11){q.style.setProperty('white-space','normal','important');q.style.setProperty('max-width',max+'px','important');q.style.setProperty('overflow-wrap','anywhere')}};
+new MutationObserver(fit).observe(q,{childList:true,characterData:true,subtree:true});
+if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fit)).observe(q);
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);fit();
+})();
+</script>
 </body></html>
